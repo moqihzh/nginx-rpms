@@ -1,4 +1,4 @@
-%{!?nginxver: %global nginxver 1.31.9}
+%{!?nginxver: %global nginxver 1.31.10}
 %{!?nginxpkgrel: %global nginxpkgrel 1}
 
 Name:           nginx
@@ -112,6 +112,9 @@ systemctl enable nginx.service >/dev/null 2>&1 || :
 %dir %attr(0750,nginx,nginx) /var/cache/nginx/scgi_temp
 
 %changelog
+* Sun Nov 29 2026 nginx-rpms contributors - 1.31.10-1
+- Update to nginx 1.31.10
+
 * Thu Nov 19 2026 nginx-rpms contributors - 1.31.9-1
 - Update to nginx 1.31.9
 - Replace openEuler nginx-mod-* packages pinned to nginx(abi) = 1.24.0
