@@ -25,15 +25,17 @@ else
   pm=yum
 fi
 
+# EL9/openEuler images ship curl-minimal; installing curl conflicts unless
+# --allowerasing is used. curl is not needed here (sources are pulled on the runner).
 case $TARGET in
   el7)
-    $pm install -y gcc make rpm-build redhat-rpm-config openssl-devel pcre-devel zlib-devel systemd curl cpio
+    $pm install -y gcc make rpm-build redhat-rpm-config openssl-devel pcre-devel zlib-devel systemd cpio
     ;;
   el8|el9)
-    $pm install -y gcc make rpm-build redhat-rpm-config openssl-devel pcre2-devel zlib-devel systemd-rpm-macros curl cpio
+    $pm install -y gcc make rpm-build redhat-rpm-config openssl-devel pcre2-devel zlib-devel systemd-rpm-macros cpio
     ;;
   oe2003|oe2203|oe2403)
-    $pm install -y gcc make rpm-build openssl-devel pcre2-devel zlib-devel curl cpio
+    $pm install -y gcc make rpm-build openssl-devel pcre2-devel zlib-devel cpio
     ;;
 esac
 

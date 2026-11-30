@@ -133,13 +133,13 @@ fi
 if [[ $missing -ne 0 ]]; then
   case $target in
     el7)
-      echo 'Install build dependencies: sudo yum install gcc make rpm-build redhat-rpm-config openssl-devel pcre-devel zlib-devel systemd curl cpio' >&2
+      echo 'Install build dependencies: sudo yum install gcc make rpm-build redhat-rpm-config openssl-devel pcre-devel zlib-devel systemd cpio' >&2
       ;;
     el8|el9)
-      echo 'Install build dependencies: sudo dnf install gcc make rpm-build redhat-rpm-config openssl-devel pcre2-devel zlib-devel systemd-rpm-macros curl cpio' >&2
+      echo 'Install build dependencies: sudo dnf install gcc make rpm-build redhat-rpm-config openssl-devel pcre2-devel zlib-devel systemd-rpm-macros cpio' >&2
       ;;
     oe2003|oe2203|oe2403)
-      echo 'Install build dependencies: sudo dnf install gcc make rpm-build openssl-devel pcre2-devel zlib-devel curl cpio' >&2
+      echo 'Install build dependencies: sudo dnf install gcc make rpm-build openssl-devel pcre2-devel zlib-devel cpio' >&2
       ;;
   esac
   exit 1
