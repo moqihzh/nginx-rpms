@@ -27,18 +27,18 @@ jobs:
             runs-on: ubuntu-latest
             image: rockylinux:9
             artifact: rpm-el9-x86_64
-          - target: oe2003
-            runs-on: ubuntu-latest
-            image: openeuler/openeuler:20.03-lts
-            artifact: rpm-oe2003-x86_64
-          - target: oe2203
-            runs-on: ubuntu-latest
-            image: openeuler/openeuler:22.03-lts
-            artifact: rpm-oe2203-x86_64
-          - target: oe2403
-            runs-on: ubuntu-latest
-            image: openeuler/openeuler:24.03-lts
-            artifact: rpm-oe2403-x86_64
+          # - target: oe2003
+          #   runs-on: ubuntu-latest
+          #   image: openeuler/openeuler:20.03-lts
+          #   artifact: rpm-oe2003-x86_64
+          # - target: oe2203
+          #   runs-on: ubuntu-latest
+          #   image: openeuler/openeuler:22.03-lts
+          #   artifact: rpm-oe2203-x86_64
+          # - target: oe2403
+          #   runs-on: ubuntu-latest
+          #   image: openeuler/openeuler:24.03-lts
+          #   artifact: rpm-oe2403-x86_64
           - target: el7
             runs-on: ubuntu-24.04-arm
             image: arm64v8/centos:7
@@ -51,18 +51,18 @@ jobs:
             runs-on: ubuntu-24.04-arm
             image: rockylinux:9
             artifact: rpm-el9-aarch64
-          - target: oe2003
-            runs-on: ubuntu-24.04-arm
-            image: openeuler/openeuler:20.03-lts
-            artifact: rpm-oe2003-aarch64
-          - target: oe2203
-            runs-on: ubuntu-24.04-arm
-            image: openeuler/openeuler:22.03-lts
-            artifact: rpm-oe2203-aarch64
-          - target: oe2403
-            runs-on: ubuntu-24.04-arm
-            image: openeuler/openeuler:24.03-lts
-            artifact: rpm-oe2403-aarch64
+          # - target: oe2003
+          #   runs-on: ubuntu-24.04-arm
+          #   image: openeuler/openeuler:20.03-lts
+          #   artifact: rpm-oe2003-aarch64
+          # - target: oe2203
+          #   runs-on: ubuntu-24.04-arm
+          #   image: openeuler/openeuler:22.03-lts
+          #   artifact: rpm-oe2203-aarch64
+          # - target: oe2403
+          #   runs-on: ubuntu-24.04-arm
+          #   image: openeuler/openeuler:24.03-lts
+          #   artifact: rpm-oe2403-aarch64
 
     steps:
       - name: Checkout repository
