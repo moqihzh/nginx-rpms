@@ -157,11 +157,13 @@ printf '%s  %s\n' "$NGINX_SHA256" "$source_path" | sha256sum --check --status ||
 }
 
 topdir="$project_dir/$target"
-if [[ ! -f $topdir/SPECS/nginx.spec || ! -f $topdir/SOURCES/nginx.service ]]; then
+service_file="$project_dir/common/nginx.service"
+if [[ ! -f $topdir/SPECS/nginx.spec || ! -f $service_file ]]; then
   echo "Incomplete spec tree: $topdir" >&2
   exit 1
 fi
 mkdir -p "$topdir"/{BUILD,BUILDROOT,RPMS,SOURCES,SRPMS} "$project_dir/output"
+install -m 0644 "$service_file" "$topdir/SOURCES/nginx.service"
 install -m 0644 "$source_path" "$topdir/SOURCES/$source_file"
 
 echo "Building nginx ${NGINX_VERSION}-${PKGREL}.${dist} (${target}, ${arch})"
@@ -175,6 +177,7 @@ rpmbuild -ba "$topdir/SPECS/nginx.spec" \
   --define "_tmppath $tmpdir" \
   --define "nginxver $NGINX_VERSION" \
   --define "nginxpkgrel $PKGREL" \
+  --define "nginx_configure $project_dir/common/configure.inc" \
   --define "dist .$dist"
 
 find "$topdir/RPMS" "$topdir/SRPMS" -type f \

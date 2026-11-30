@@ -19,6 +19,7 @@ el7/BUILDROOT/
 el7/RPMS/
 el7/SRPMS/
 el7/SOURCES/*.tar.gz
+*/SOURCES/nginx.service
 el8/BUILD/
 el8/BUILDROOT/
 el8/RPMS/

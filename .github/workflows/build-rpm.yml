@@ -1,0 +1,141 @@
+name: Run Build Tasks and Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ${{ matrix.runs-on }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: el7
+            runs-on: ubuntu-latest
+            image: centos:7
+            artifact: rpm-el7-x86_64
+          - target: el8
+            runs-on: ubuntu-latest
+            image: rockylinux:8
+            artifact: rpm-el8-x86_64
+          - target: el9
+            runs-on: ubuntu-latest
+            image: rockylinux:9
+            artifact: rpm-el9-x86_64
+          - target: oe2003
+            runs-on: ubuntu-latest
+            image: openeuler/openeuler:20.03-lts
+            artifact: rpm-oe2003-x86_64
+          - target: oe2203
+            runs-on: ubuntu-latest
+            image: openeuler/openeuler:22.03-lts
+            artifact: rpm-oe2203-x86_64
+          - target: oe2403
+            runs-on: ubuntu-latest
+            image: openeuler/openeuler:24.03-lts
+            artifact: rpm-oe2403-x86_64
+          - target: el7
+            runs-on: ubuntu-24.04-arm
+            image: arm64v8/centos:7
+            artifact: rpm-el7-aarch64
+          - target: el8
+            runs-on: ubuntu-24.04-arm
+            image: rockylinux:8
+            artifact: rpm-el8-aarch64
+          - target: el9
+            runs-on: ubuntu-24.04-arm
+            image: rockylinux:9
+            artifact: rpm-el9-aarch64
+          - target: oe2003
+            runs-on: ubuntu-24.04-arm
+            image: openeuler/openeuler:20.03-lts
+            artifact: rpm-oe2003-aarch64
+          - target: oe2203
+            runs-on: ubuntu-24.04-arm
+            image: openeuler/openeuler:22.03-lts
+            artifact: rpm-oe2203-aarch64
+          - target: oe2403
+            runs-on: ubuntu-24.04-arm
+            image: openeuler/openeuler:24.03-lts
+            artifact: rpm-oe2403-aarch64
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run pullsrc.sh
+        run: ./pullsrc.sh
+
+      - name: Apply release override from the tag
+        run: |
+          tag="${{ github.ref_name }}"
+          build_num=$(printf '%s' "$tag" | grep -oE 'b[0-9]+' | tail -1 || true)
+          if [ -n "$build_num" ]; then
+            echo "PKGREL=$build_num" > version-local.env
+            echo "PKGREL overridden from tag: $build_num"
+          else
+            echo "Using PKGREL from version.env"
+          fi
+
+      - name: Build ${{ matrix.artifact }}
+        run: |
+          docker run --rm \
+            -v "$PWD:/data" \
+            -w /data \
+            -e "TARGET=${{ matrix.target }}" \
+            ${{ matrix.image }} \
+            bash /data/docker/build.sh
+
+      - name: Upload RPM artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact }}
+          path: output/*.rpm
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v7
+        with:
+          path: artifacts
+
+      - name: List downloaded artifacts
+        run: |
+          echo "Downloaded artifact directories:"
+          find artifacts -mindepth 1 -maxdepth 1 -type d
+
+      - name: Repackage artifacts with prefixed names
+        run: |
+          tag="${{ github.ref_name }}"
+          mkdir -p release-assets
+          for dir in artifacts/*/; do
+            artifact_name=$(basename "$dir")
+            new_name="nginx_${tag}_${artifact_name}"
+            echo "Packaging ${artifact_name} -> ${new_name}.zip"
+            (cd "$dir" && zip -r "${GITHUB_WORKSPACE}/release-assets/${new_name}.zip" .)
+          done
+          echo "Release assets:"
+          ls -la release-assets
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-assets/*.zip
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

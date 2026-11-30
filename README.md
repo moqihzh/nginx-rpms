@@ -39,7 +39,8 @@ been tested on 24.03 LTS-SP4. Build the EL packages on a matching EL host.
 | `el7/SPECS/nginx.spec` | Enterprise Linux 7 package |
 | `el8/SPECS/nginx.spec` | Enterprise Linux 8 package |
 | `el9/SPECS/nginx.spec` | Enterprise Linux 9 package |
-| `*/SOURCES/nginx.service` | systemd service unit for that target |
+| `common/configure.inc` | Shared `./configure` flags included by every spec |
+| `common/nginx.service` | Shared systemd unit, copied into `SOURCES/` at build time |
 | `downloads/`, `output/` | Source cache and generated packages, ignored by Git |
 
 ## Build
@@ -85,6 +86,8 @@ If the host cannot reach `nginx.org`, place the archive named in `version.env`
 inside `downloads/`. Both scripts check its SHA-256 before use. To build a
 different version, set `NGINX_VERSION`, `NGINX_SHA256` and optionally `PKGREL`
 in `version-local.env`; the source URL and RPM version follow those values.
+`PKGREL` in `version.env` is the release used by builds. A tag such as
+`v1.31.10-b2` overrides it for that GitHub Actions run.
 
 Every target links the system OpenSSL, zlib, and PCRE library, and enables
 TLS, HTTP/2, stream proxying, PCRE JIT, and the common HTTP modules. HTTP/3 is

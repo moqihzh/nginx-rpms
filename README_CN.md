@@ -36,7 +36,8 @@ EL 软件包需要在对应的 EL 主机上构建。
 | `el7/SPECS/nginx.spec` | Enterprise Linux 7 打包定义 |
 | `el8/SPECS/nginx.spec` | Enterprise Linux 8 打包定义 |
 | `el9/SPECS/nginx.spec` | Enterprise Linux 9 打包定义 |
-| `*/SOURCES/nginx.service` | 对应目标的 systemd 服务单元 |
+| `common/configure.inc` | 各 spec 共用的 `./configure` 参数 |
+| `common/nginx.service` | 共用的 systemd 单元，构建时复制到 `SOURCES/` |
 | `downloads/`、`output/` | 源码缓存和构建产物，不纳入 Git |
 
 ## 构建
@@ -81,6 +82,8 @@ ls output/
 `downloads/`。两个脚本在使用源码前都会校验 SHA-256。构建其他版本时，在
 `version-local.env` 中设置 `NGINX_VERSION`、`NGINX_SHA256`，并按需设置
 `PKGREL`；源码下载地址与 RPM 版本号会随之更新。
+`version.env` 里的 `PKGREL` 是默认发布号。形如 `v1.31.10-b2` 的标签会在
+这次 GitHub Actions 构建中覆盖它。
 
 各目标都链接系统提供的 OpenSSL、zlib 和 PCRE，启用 TLS、HTTP/2、stream 代理、
 PCRE JIT 及常用 HTTP 模块；未启用 HTTP/3。EL8 和 EL9 使用 PCRE2。EL7 基础仓库
