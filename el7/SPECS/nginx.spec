@@ -1,4 +1,4 @@
-%{!?nginxver: %global nginxver 1.31.10}
+%{!?nginxver: %global nginxver 1.31.11}
 %{!?nginxpkgrel: %global nginxpkgrel 1}
 
 # EL7 ships rpm 4.11, OpenSSL 1.0.2, PCRE 8, and systemd 219.
@@ -75,6 +75,9 @@ systemctl enable nginx.service >/dev/null 2>&1 || :
 %dir %attr(0750,nginx,nginx) /var/cache/nginx/scgi_temp
 
 %changelog
+* Sat Dec 12 2026 nginx-rpms contributors - 1.31.11-1
+- Update to nginx 1.31.11
+
 * Sun Nov 29 2026 nginx-rpms contributors - 1.31.10-1
 - Update to nginx 1.31.10
 

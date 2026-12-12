@@ -68,7 +68,7 @@ sudo yum install gcc make rpm-build redhat-rpm-config openssl-devel pcre-devel z
 ./pullsrc.sh
 ./compile.sh
 ls output/
-./tests/smoke.sh output/nginx-1.31.10-1.el9.x86_64.rpm
+./tests/smoke.sh output/nginx-1.31.11-1.el9.x86_64.rpm
 ```
 
 不带参数的 `./compile.sh` 会识别主机。在 EL9 上可以执行 `./compile.sh el9`；
@@ -82,7 +82,7 @@ ls output/
 `downloads/`。两个脚本在使用源码前都会校验 SHA-256。构建其他版本时，在
 `version-local.env` 中设置 `NGINX_VERSION`、`NGINX_SHA256`，并按需设置
 `PKGREL`；源码下载地址与 RPM 版本号会随之更新。
-`version.env` 里的 `PKGREL` 是默认发布号。形如 `v1.31.10-b2` 的标签会在
+`version.env` 里的 `PKGREL` 是默认发布号。形如 `v1.31.11-b2` 的标签会在
 这次 GitHub Actions 构建中覆盖它。
 
 各目标都链接系统提供的 OpenSSL、zlib 和 PCRE，启用 TLS、HTTP/2、stream 代理、
@@ -99,13 +99,13 @@ RPM 和源码 RPM。EL7 的 rpm 会生成 debuginfo，不会另外生成 debugso
 EL7：
 
 ```bash
-sudo yum install ./output/nginx-1.31.10-1.el7.x86_64.rpm
+sudo yum install ./output/nginx-1.31.11-1.el7.x86_64.rpm
 ```
 
 EL8、EL9 和 openEuler：
 
 ```bash
-sudo dnf install ./output/nginx-1.31.10-1.el9.x86_64.rpm
+sudo dnf install ./output/nginx-1.31.11-1.el9.x86_64.rpm
 ```
 
 请使用本次构建得到的发布号和架构。openEuler 上如果已经装过发行版 nginx，
@@ -113,7 +113,7 @@ sudo dnf install ./output/nginx-1.31.10-1.el9.x86_64.rpm
 已经打出来、还没有 Epoch 的包直接允许擦除冲突包：
 
 ```bash
-sudo dnf install --allowerasing ./nginx-1.31.10-1.oe2403sp4.x86_64.rpm
+sudo dnf install --allowerasing ./nginx-1.31.11-1.oe2403sp4.x86_64.rpm
 ```
 
 重新构建后的包 Epoch 为 1，并 Obsolete 这些模块包，普通 `dnf install` 即可替换。
